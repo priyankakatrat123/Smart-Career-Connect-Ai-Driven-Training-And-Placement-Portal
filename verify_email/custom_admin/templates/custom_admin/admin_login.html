@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Load the static file -->
+    <link rel="stylesheet" href="{% static 'custom_admin/css/new_login.css' %}">
+    
+    <title>Login</title>
+</head>
+<body>
+    <div class="login-box">
+        <div class="login-header">
+            <header>Admin Login</header>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-box">
+                <input type="text" name="{{ form.username.name }}" class="input-field" placeholder="Username" required>
+            </div>
+            <div class="input-box">
+                <input type="password" name="{{ form.password.name }}" class="input-field" placeholder="Password" required>
+            </div>
+        
+            <div class="input-submit">
+                <button type="submit" class="submit-btn">
+                    <label>Login</label>
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

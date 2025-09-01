@@ -1,0 +1,758 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/aptitude.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://mozilla.github.io/pdf.js/build/pdf.js"></script>
+</head>
+</head> 
+
+<body>
+    <!-- Announcement Header -->
+    <div class="head">
+        <img src="{% static 'accounts/css/ksenlogo.jpg' %}" alt="Left Icon" class="left-icon">
+        <h1 class="headtext">KEYPLACEMENT</h1>
+        <img src="{% static 'accounts/css/naac.jpg' %}" alt="Right Icon" class="right-icon">
+    </div>
+
+    <header>
+        <nav>
+            <a href="#" onclick="toggleSidebar()">☰ Topic</a>
+        </nav>
+        
+        
+    </header>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="asidebar">
+        <a href="{% url 'student_dashboard' %}" class="accordion-toggle" onclick="showSection('home')"><i class="fas fa-house"></i> Home </a>
+        <a href="#" class="accordion-toggle" onclick="showSection('quantitative')"><i class="fas fa-calculator"></i> Quantitative Aptitude </a>
+        <a href="#" class="accordion-toggle" onclick="showSection('verbal')"><i class="fas fa-comments"></i> Verbal Reasoning</a>
+        <a href="#" class="accordion-toggle" onclick="showSection('nonverbal')"><i class="fas fa-puzzle-piece"></i> Non-verbal Reasoning</a>
+        <a href="#" class="accordion-toggle" onclick="showSection('verbalA')"><i class="fas fa-puzzle-piece"></i> Verbal Ability</a>
+        <a href="#" class="accordion-toggle" onclick="showSection('data')"><i class="fas fa-chart-line"></i> Data Interpretation</a>
+        <a href="#" class="accordion-toggle" onclick="showSection('previous-questions')"><i class="fas fa-file-alt"></i> Previous Year Questions</a>
+    </div>
+
+    
+
+    <!-- Main Content Sections -->
+    <div id="Mcontent" class="main-content">
+        <!-- Home Section -->
+
+        <div id="home" class="content-section">
+            <div class="apti">
+            <h2>What is Aptitude?</h2>
+            <p>An aptitude test assesses natural strengths without requiring prior subject knowledge. It evaluates cognitive abilities like problem-solving and behavioral traits such as working style and decision-making. These tests fall into two categories: <strong>abilities tests</strong> (critical thinking, reasoning) and <strong>behavioral tests</strong> (character, judgment).</p>
+
+                <img src="{% static 'accounts/css/aptitude-tests-job-roles-levels.webp' %}" style="width:300px;"alt="Quantitative Aptitude Guide">
+            </div>
+            
+            </div>
+            
+        
+        </div>
+        
+        
+       
+        <!-- Other Content Sections -->
+        <div id="quantitative" class="content-section" style="display: none;">
+           
+               
+            <div class="quant-section">
+                <h2>📊 Quantitative Aptitude</h2>
+                <img src="{% static 'accounts/css/quantitative.jpeg' %}" alt="Quantitative Aptitude Guide">
+                <p>Improve your problem-solving skills with essential aptitude topics like Number Systems, Time & Work, and Probability.</p>
+            </div>
+            
+               
+          
+            <div class="container">
+                  
+                  <div class="filter-bar">
+                      <input type="text" class="filterInput" onkeyup="filterFolders()" placeholder="Search for topics...">
+                   </div>
+                <!-- Topics -->
+                  <div class="topics">
+                      <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/number_system.pdf" target="_blank" class="folder-link">
+                               Number System
+                           </a>
+                           
+                       </span>
+                       </div>
+                   
+                       <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/profit_loss.pdf" target="_blank" class="folder-link">
+                              Profit And Loss
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/problem_on_train.pdf" target="_blank" class="folder-link">
+                              Problem On Train
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/time_and_work.pdf" target="_blank" class="folder-link">
+                              Time And Work
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/simple_interest.pdf" target="_blank" class="folder-link">
+                              Simple Interest
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/compound_interest.pdf" target="_blank" class="folder-link">
+                              Compound Interest
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/speed_time_distance.pdf" target="_blank" class="folder-link">
+                              Speed,Time,Distance
+                           </a>
+                        </span>
+                        </div>
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/percentage.pdf" target="_blank" class="folder-link">
+                              Percentage
+                           </a>
+                        </span>
+                        </div>
+
+                        <div class="folder">
+                       <i class="fas fa-folder"></i><span class="folder-text">
+                           <a href="/media/pdfs/problem_on_age.pdf" target="_blank" class="folder-link">
+                              Problem on age
+                           </a>
+                           </span>
+                   </div>
+                   <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/permutation_and_combination.pdf" target="_blank" class="folder-link">
+                           Permutation And Combination
+                        </a>
+                        </span>
+                </div>
+                   <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/average.pdf" target="_blank" class="folder-link">
+                           Average
+                        </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/hcf_lcm.pdf" target="_blank" class="folder-link">
+                           Hcf And Lcm
+                        </a>
+                        
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/mixture_alligation.pdf" target="_blank" class="folder-link">
+                            Mixture And Alligation
+                        </a>
+                        
+                    </span>
+                </div>
+
+
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/chain_rule.pdf" target="_blank" class="folder-link">
+                           Chain Rule
+                        </a>
+                        
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/mensuration.pdf" target="_blank" class="folder-link">
+                           Mensuration
+                        </a>
+                        
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/boats_and_streams.pdf" target="_blank" class="folder-link">
+                           Boats And Streams
+                        </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/pipes_cistern.pdf" target="_blank" class="folder-link">
+                            Pipes And Cistern
+                        </a>
+                        
+                    </span>
+                </div>
+                
+                
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div id="verbal" class="content-section" style="display: none;">
+        <div class="quant-section">
+            <h2>📖 Verbal Reasoning</h2>
+            <img src="{% static 'accounts/css/verbal.png' %}" style="width:250px;"alt="Quantitative Aptitude Guide">
+            <p><p>Verbal Reasoning involves <span>word relationships, analogies, synonyms/antonyms, logic patterns & argument evaluation</span>. Strong skills enhance <span>cognitive abilities & academic/professional success</span>.</p>  
+            <p><strong>Key topics:</strong> <span>Analogy, Classification, Coding-Decoding, Blood Relation, Venn Diagram, Calendar, Clocks, Direction & Distance, Decision-Making, Input-Output, Puzzles</span>.</p>  
+            </p>
+        </div>
+        <div class="container">
+            <div class="filter-bar">
+                <input type="text" class="filterInput" onkeyup="filterFolders()" placeholder="Search for topics...">
+            </div>
+            <div class="topics">
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Logical/number_series.pdf" target="_blank" class="folder-link">
+                            Number Series
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/Syllogism .pdf" target="_blank" class="folder-link">
+                            Syllogism
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/statement_conclusion.pdf" target="_blank" class="folder-link">
+                            Statement And Conclusion
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/Seating Arrangement & Puzzles.pdf" target="_blank" class="folder-link">
+                            Seating Arrangement & Puzzles
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/Logical-Reasoning.pdf" target="_blank" class="folder-link">
+                            Logical Reasoning
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/LETTER_SERIES.pdf" target="_blank" class="folder-link">
+                            Letter Series
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/dice.pdf" target="_blank" class="folder-link">
+                           Dices
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/coding_decoding.pdf" target="_blank" class="folder-link">
+                           Coding And Decoding
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/clock.pdf" target="_blank" class="folder-link">
+                           Clock
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/cause_and_effect.pdf" target="_blank" class="folder-link">
+                           Cause And Effect
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/calender.pdf" target="_blank" class="folder-link">
+                           Calender
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/Blood Relation.pdf" target="_blank" class="folder-link">
+                           Blood Relation
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/analogies.pdf" target="_blank" class="folder-link">
+                           Analogies
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/puzzples.pdf" target="_blank" class="folder-link">
+                           Puzzles
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/venn_diagram.pdf" target="_blank" class="folder-link">
+                           Venn Diagram
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/direction.pdf" target="_blank" class="folder-link">
+                          Direction
+                        </a>
+                    </span>
+                </div>
+                <div class="folder">
+                    <i class="fas fa-folder"></i><span class="folder-text">
+                        <a href="/media/pdfs/Verbal/order_and_ranking.pdf" target="_blank" class="folder-link">
+                          Order And Ranking
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <div id="nonverbal" class="content-section" style="display: none;">
+            <div class="quant-section">
+                <h2>🎲 Non-Verbal Reasoning</h2>
+                <img src="{% static 'accounts/css/nonverbal.jpeg' %}" style="width:250px;"alt="Quantitative Aptitude Guide">
+                <p>Non-Verbal Reasoning assesses <span>logical thinking, problem-solving, and pattern recognition</span> using <span>shapes, figures & images</span> without language reliance.</p>  
+                <p><strong>Topics:</strong> <span>Analogy, Classification, Series, Image Counting, Cubes & Dice</span>. Useful in <span>academics & real-world applications</span> like <span>engineering & design</span>.</p>  
+
+            </div>
+
+            <div class="container">
+                   <div class="filter-bar">
+                       <input type="text" class="filterInput" onkeyup="filterFolders()" placeholder="Search for topics...">
+                    </div>
+                 <!-- Topics -->
+                   <div class="topics">
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/Series.pdf" target="_blank" class="folder-link">
+                             Series
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/analogy.pdf" target="_blank" class="folder-link">
+                             Analogy
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/mirror image.pdf" target="_blank" class="folder-link">
+                             Mirror Images
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/water images.pdf" target="_blank" class="folder-link">
+                             Water Images
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/pattern completion.pdf" target="_blank" class="folder-link">
+                             Pattern Completion
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Nonverbal/paper folding.pdf" target="_blank" class="folder-link">
+                             Paper folding
+                            </a>
+                        </span>
+                    </div>
+                         
+                   </div>
+             </div>
+
+        </div>
+
+        <div id="verbalA" class="content-section" style="display: none;">
+            <div class="quant-section">
+                <h2>📝 Verbal Ability</h2>
+                <img src="{% static 'accounts/css/Verbal-Ability.png' %}" alt="Quantitative Aptitude Guide">
+                <p><strong>Verbal Ability</strong> refers to a person's <span>language proficiency, comprehension, and reasoning skills</span>. It includes topics like <span>synonyms & antonyms, sentence completion, reading comprehension, para jumbles, and critical reasoning</span>. Strong verbal ability enhances <span>communication, logical thinking, and problem-solving</span> in academics and professional life.</p>
+
+            </div>
+
+            <div class="container">
+
+                   <div class="filter-bar">
+                       <input type="text" class="filterInput" onkeyup="filterFolders()" placeholder="Search for topics...">
+                    </div>
+                 <!-- Topics -->
+                   <div class="topics">
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/spotting error.pdf" target="_blank" class="folder-link">
+                             Spotting Error
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/data_sufficiency.pdf" target="_blank" class="folder-link">
+                             Data Sufficiency
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/direction_sense.pdf" target="_blank" class="folder-link">
+                             Direction Sense
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/Synonyms and Antonyms.pdf" target="_blank" class="folder-link">
+                                Synonyms and Antonyms
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/selecting word.pdf" target="_blank" class="folder-link">
+                                Selecting Word
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/spelling.pdf" target="_blank" class="folder-link">
+                                Spelling
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/verbal ability.pdf" target="_blank" class="folder-link">
+                                Verbal Ability
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/Idioms and Phrases.pdf" target="_blank" class="folder-link">
+                                Idioms and Phrases
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/one word substitution.pdf" target="_blank" class="folder-link">
+                             One Word Substitution
+                            </a>
+                        </span>
+                    </div>
+        
+
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/Comprehension.pdf" target="_blank" class="folder-link">
+                                Comprehension
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Verbalability/Closet Test.pdf" target="_blank" class="folder-link">
+                                Closet Test
+                            </a>
+                        </span>
+                    </div>
+                         
+                    
+                   </div>
+             </div>
+        </div>
+
+        <div id="data" class="content-section" style="display: none;">
+            <div class="quant-section">
+                <h2>📉 Data Interpretation</h2>
+                <img src="{% static 'accounts/css/Data_Interpretation.jpg' %}" alt="Quantitative Aptitude Guide">
+                <p><strong> Data Interpretation</strong> involves analyzing <span>tables, graphs, charts, and numerical data</span> using <span>percentages, ratios & proportions</span>. Mastering these skills requires <span>practice & analysis</span> to solve complex problems efficiently.</p>
+            
+            </div>
+
+            <div class="container">
+                   <div class="filter-bar">
+                       <input type="text" class="filterInput" onkeyup="filterFolders()" placeholder="Search for topics...">
+                    </div>
+                 <!-- Topics -->
+                   <div class="topics">
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/data_interpretation.pdf" target="_blank" class="folder-link">
+                               Data Interpretation
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Pie_Chart.pdf" target="_blank" class="folder-link">
+                               Pie Chart
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/bar_chart.pdf" target="_blank" class="folder-link">
+                            Bar Chart
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/Info_chart.pdf" target="_blank" class="folder-link">
+                            Info Chart
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/line_chart.pdf" target="_blank" class="folder-link">
+                            Line Chart
+                            </a>
+                        </span>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i><span class="folder-text">
+                            <a href="/media/pdfs/set_theory.pdf" target="_blank" class="folder-link">
+                           Set Theory
+                            </a>
+                        </span>
+                    </div>
+
+                   </div>
+             </div>
+        </div>
+
+
+    
+
+    </div>
+    
+    </div>
+    <div id="previous-questions" class="content-section">
+        <h2 class="title-center">Aptitude Previous Year Questions</h2>
+    
+        {% if pdfs %}
+            <div class="pdf-container">
+                {% for pdf in pdfs %}
+                    <div class="pdf-card">
+                        <div class="pdf-content">
+                            <strong class="pdf-company">
+                                {% if pdf.company_name %}{{ pdf.company_name }}{% else %}Unknown{% endif %}
+                            </strong>
+                            <a href="{{ pdf.pdf_file.url }}" target="_blank" class="pdf-link">
+                                <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" alt="PDF Icon">
+                                View PDF
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-data">No Aptitude PDFs available.</p>
+        {% endif %}
+    </div>
+    
+    
+
+    
+        
+
+    <script>
+        // Toggle sidebar visibility (open/close on each click)
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("show");
+        }
+    
+        // Show selected section and hide others, then close sidebar
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+    
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+    
+            // Close sidebar after section click
+            document.getElementById("sidebar").classList.remove("show");
+        }
+    
+        // Toggle sidebar visibility
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("show");
+}
+
+// Show selected section and hide others
+function showSection(sectionId) {
+    const sections = document.querySelectorAll('.content-section');
+    sections.forEach(section => section.style.display = 'none');
+
+    const selectedSection = document.getElementById(sectionId);
+    if (selectedSection) {
+        selectedSection.style.display = 'block';
+    }
+    document.getElementById("sidebar").classList.remove("show");
+}
+
+// Filter folders based on user input without opening PDF
+function filterFolders(filterClass) {
+    const filterInputs = document.querySelectorAll(`.${filterClass}`);
+
+    filterInputs.forEach(input => {
+        input.addEventListener('input', (event) => {
+            event.preventDefault(); // 💡 Prevent unwanted PDF opening
+            const filterValue = input.value.toLowerCase();
+            const section = input.closest('.content-section');
+            const folders = section.querySelectorAll('.folder');
+
+            folders.forEach(folder => {
+                const folderText = folder.querySelector('.folder-text').textContent.toLowerCase();
+                folder.style.display = folderText.includes(filterValue) ? 'flex' : 'none';
+            });
+        });
+    });
+}
+
+// Initialize filtering after page load
+document.addEventListener('DOMContentLoaded', () => {
+    filterFolders('filterInput');
+});
+
+ // JavaScript to handle dropdown hover effect
+ document.querySelector(".past-papers").addEventListener("mouseenter", function() {
+    let dropdown = document.querySelector(".dropdown-content");
+    dropdown.style.display = "grid";
+    setTimeout(() => {
+        dropdown.style.opacity = "1";
+        dropdown.style.transform = "translateY(0)";
+    }, 50);
+});
+
+document.querySelector(".past-papers").addEventListener("mouseleave", function() {
+    let dropdown = document.querySelector(".dropdown-content");
+    dropdown.style.opacity = "0";
+    dropdown.style.transform = "translateY(-10px)";
+    setTimeout(() => {
+        dropdown.style.display = "none";
+    }, 300);
+});
+ function togglePdfDropdown(id) {
+            // Hide all other dropdowns first
+            document.querySelectorAll(".pdf-dropdown").forEach((dropdown) => {
+                if (dropdown.id !== id) {
+                    dropdown.style.display = "none";
+                }
+            });
+
+            // Get the selected dropdown
+            let pdfDropdown = document.getElementById(id);
+            
+            // Toggle visibility
+            if (pdfDropdown.style.display === "block") {
+                pdfDropdown.style.display = "none";
+            } else {
+                pdfDropdown.style.display = "block";
+            }
+
+            // Hide dropdown when mouse leaves
+            pdfDropdown.onmouseleave = function () {
+                pdfDropdown.style.display = "none";
+            };
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            let companies = document.querySelectorAll(".company-container");
+        
+            companies.forEach(company => {
+                let pdfDropdown = company.querySelector(".pdf-dropdown");
+        
+                // Show dropdown on mouse enter
+                company.addEventListener("mouseenter", function() {
+                    pdfDropdown.style.display = "block";
+                });
+        
+                // Keep dropdown open if hovering over it
+                pdfDropdown.addEventListener("mouseenter", function() {
+                    pdfDropdown.style.display = "block";
+                });
+        
+                // Hide dropdown when mouse leaves both the company and dropdown
+                company.addEventListener("mouseleave", function() {
+                    pdfDropdown.style.display = "none";
+                });
+            });
+        
+            // Hide all dropdowns when clicking outside
+            document.addEventListener("click", function(event) {
+                let isDropdown = event.target.closest(".company-container");
+                if (!isDropdown) {
+                    document.querySelectorAll(".pdf-dropdown").forEach(dropdown => {
+                        dropdown.style.display = "none";
+                    });
+                }
+            });
+        });
+        
+       
+
+
+
+      
+    
+    </script>
+</body>
+</html>
+ 

@@ -1,0 +1,598 @@
+* {
+    margin: 0;
+    padding: 0;
+    }
+
+/* Main Layout */
+body {font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    min-height: 180vh;
+    height:100%;
+    background-color: #f4f7f9;
+}
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Distribute space between items */
+    padding: 14px 9px; /* Add padding for spacing */
+    background-color: #333;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);   
+    height: 60px;
+}
+.headtext {
+    font-size: 28px;
+    margin: 5px;
+    font-weight: bold;
+    color: #ddd;
+    text-align: center;
+    flex-grow: 2; 
+}
+
+.head img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-left: 0;
+}
+
+
+/* Main Header */
+header {
+    /* left: -250px;  Remove this line */
+    display: flex;
+    max-height: 5px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2b3e50;
+    color: #fff;
+    
+    margin-top: 0;
+    padding: 20px;
+    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.5);
+}
+header nav {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    color: #ddd;
+    padding: 0px;
+    text-decoration: none;
+    transition: color 0.1s;
+    padding: 10px 15px; /* Adjust as needed */
+    display: flex;
+    align-items: center;
+}
+
+header nav a:hover {
+    color: #fff;
+
+}
+/* Past Papers section */
+.past-papers {
+    position: absolute;
+    left: 5px;
+    padding: 6px;
+    color: #ddd;
+    cursor: pointer;
+    margin-left: 200px;
+}
+
+/* Dropdown content with vertical scrollbar */
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #2b3e50;
+    width: 550px;
+    max-height: 300px;
+    padding: 20px;
+    border-radius: 5px;
+    z-index: 1001;
+    display: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Show dropdown on hover */
+.past-papers:hover .dropdown-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom scrollbar */
+.dropdown-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.dropdown-content::-webkit-scrollbar-thumb {
+    background-color: gray;
+    border-radius: 5px;
+}
+
+.company-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Styling for company names */
+.company {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    position: relative;
+}
+
+.company img {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+}
+
+.company span {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ddd;
+}
+
+/* PDF dropdown */
+.pdf-dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background-color:  #2b3e50;
+    width: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1002;
+    overflow-y: auto;
+    overflow-x: auto;
+    max-height: 40px;
+}
+
+/* Scrollbar for PDFs */
+.pdf-dropdown::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pdf-dropdown::-webkit-scrollbar-thumb {
+    background-color: gray;
+    border-radius: 5px;
+}
+
+/* PDF link styling */
+.pdf-dropdown a {
+    display: block;
+    padding: 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.pdf-dropdown a:hover {
+    background-color: lightgray;
+}
+
+/* Show PDF dropdown when hovering */
+.company-container:hover .pdf-dropdown {
+    display: block;
+}
+
+#sidebar {
+    width: 220px;
+    height:100vh;
+    background: #2b3e50;
+    position: absolute;
+    left: -250px;
+    transition: left 0.3s ease;
+    padding-top: 60px;
+    
+    z-index: 1000;
+    top: 120px;
+    margin-top:0px
+}
+
+#sidebar.show {
+    left: 0;
+    overflow-y: auto;
+}
+
+#sidebar a {
+    display: flex;
+    align-items: center;
+    color: #ddd;
+    padding: 9px;
+    text-decoration: none;
+    font-size: 1.0em;
+    transition: background 0.3s;
+}
+
+#sidebar a:hover {
+    background: #1abc9c;
+    color: #fff;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    min-height: 100vh;
+    height: 100%;
+    background-color: white;
+}
+.hamburger {
+    position: absolute;
+    top: 10px;
+    left: 40px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+    transition: left 0.1s ease;
+}
+
+
+/* Main Content */
+.main-content {
+    height: 100%;
+    transition: margin-left 0.3s ease;
+    margin-left: 100;
+    padding: 5px;
+    background: white;
+    margin-top: 20px; /* Adjust based on header height */
+
+
+}
+
+.main-content.shift {
+    margin-left: 220px; /* Shift when class is added */
+}
+
+.content-section {
+    height: 100%;
+    transition: margin-left 0.3s ease;
+    margin-left: 0px;
+    padding: 18px;
+    background: white;
+    display: grid; /* Use grid for layout */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 2fr)); /* Create responsive squares */
+    gap: 70px; /* Space between squares */
+
+
+}
+
+.square {
+    background-color: #FFFFFF;
+    justify-content: flex-start; /* Align items to the start */
+    align-items: flex-start; /* Align items to the start */
+    position: relative; /* Allow absolute positioning of icon */
+    height: 200px; /* Fixed height */
+    width: 70%; /* Full width of grid cell */
+    box-shadow: 0 4px 8px rgba(128, 128, 128, 0.5);
+    font-size: 15px;
+    color: black;
+    text-align: left;
+    padding: 20x;
+    margin: 6px;
+    font-weight: bolder;
+    text-decoration: none;
+    border-radius: 0px; /* No rounding */
+}
+
+/* Square Icon */
+.square-icon {
+    position: absolute; /* Position icon absolutely within the square */
+    bottom: 9px; /* Position from bottom */
+    right: 10px; /* Position from right */
+    width: 30px; /* Adjust size as needed */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.text {
+    font-weight: normal;
+    text-align: left; /* Align text to the left */
+    text-decoration: none;
+    margin: 10px; /* Reset margin */
+    font-size: 15px;
+    margin-top: 20px; /* Adjust top margin if needed */
+
+}
+
+.text p {
+    padding: 9px; /* Remove default padding */
+    text-decoration: none;
+}
+
+.accordion-toggle {
+    margin-bottom: 10px; /* Space below each toggle */
+    padding-bottom: 10px; /* Space below the toggle */
+    border-bottom: 1px solid #444; /* Border at the bottom for separation */
+}
+.company-info {
+    background-color: white;
+    color: black;
+    width:80%;
+    padding: 2px 5px; /* Reduced padding for smaller height */
+    text-align: center;
+    margin: 2px 0;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
+    height: 90px; /* You can adjust this value to your preferred height */
+    line-height: 40px; /* Aligns text vertically in the center */
+}
+
+.company-info:hover {
+    background-color: grey;
+}
+
+
+/*QUANTITATIVE*/
+.container {
+    width: 50%;
+    margin-left: 20px;
+    padding-left: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.3);
+    margin-top: 50px;
+    /* Set height with vertical scroll */
+     height: 70%;             /* Adjust height as per your need */
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* 🔲 Small square-like scrollbar */
+.container::-webkit-scrollbar {
+    width: 4px;    /* Narrow vertical scrollbar */
+} 
+.container::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 2px;        /* Minimal rounding for square look */
+    height: 10px;              /* Small square thumb height */
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+.container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+
+/* Filter Bar Styling */
+.filter-bar {
+    display: flex;
+    margin-bottom: 20px;
+    justify-content: center;
+    border-shadow: 0 5px 5px rgba(0.4, 0.4, 0.4, 0.6);
+}
+
+.filter-bar input {
+    width: 60%;
+    padding: 9px;
+    border: 1px solid black;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+}
+
+.filter-bar input:focus {
+    border-color: #1abc9c;
+}
+
+/* Folder Styling */
+.folder {
+    
+    padding: 5px;
+    
+    border-radius: 25px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    position: relative;
+    font-size: 15px;
+    color: #505050;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.1s;
+}
+
+/* Underline only on the text (not the icon) when hovered */
+.folder:hover .folder-link {
+    text-decoration: underline;  /* Underline effect on text */
+}
+.folder-link {
+    text-decoration: none; /* Removes the default underline */
+    color:rgb(71, 69, 69); /* Example color */
+    }
+.folder i {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #FBC02D;
+}
+
+/* Styling for the text */
+.folder-text {
+    display: inline-block;
+}
+
+/* Responsive Styling */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .filter-bar input {
+        width: 90%;
+    }
+}
+
+.folder-text {
+    display: inline-block;
+    width: 100%; /* Ensure it takes available space for hover to apply */
+}
+
+.quant-section { text-align: left; width: 100%; } 
+.quant-section h2 { color: #0073e6; font-size: 24px; margin-bottom: 5px; font-family: Arial, sans-serif; } 
+.quant-section p { color: #444; font-size: 16px; font-weight: 500; max-width: 50%; line-height: 1.5; } 
+.quant-section img { width: 400px; float: right; border-radius: 8px; margin-left: 20px; object-fit: cover; }
+
+
+.quant-section h2 {
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.apti {
+   
+    padding: 10px;
+    width: 200%;
+    margin: 0px auto;
+    border-radius: 5px;
+}
+
+.apti h2 {
+    font-size: 25px;
+    font-weight: bold;
+    color: #0073e6;
+    
+    
+}
+
+.apti p {
+   
+    font-size: 15px;
+    color: #333;
+    text-align: justify;
+    line-height: 1.5; /* Increases space between lines */
+    word-spacing: 2px; /* Adds space between words */
+}
+
+/* Centering the Section Higher */
+#previous-questions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 25px;
+    border-radius: 12px;
+    
+    width: 60%;  /* Adjusted width for better fit */
+    margin: 10px auto;  /* Pushed higher */
+    position: relative;
+    
+}
+
+/* Title Styling */
+.title-center {
+    text-align: center;
+    font-size: 24px;  /* Increased size */
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+/* PDF Container */
+.pdf-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* PDF Card Styling */
+.pdf-card {
+    background: linear-gradient(135deg,#f0f0f0,#121111);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 85%;  /* Adjusted width for better structure */
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.pdf-card:hover {
+    background: linear-gradient(135deg, #e8e8e8, #dedede);
+}
+
+/* PDF Content */
+.pdf-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Company Name */
+.pdf-company {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* PDF Link */
+.pdf-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.pdf-link:hover {
+    background-color: #f1f1f1;
+}
+
+/* PDF Icon */
+.pdf-link img {
+    width: 22px;
+    height: 26px;
+    margin-left: 10px;
+}
+
+/* No Data Message */
+.no-data {
+    font-size: 16px;
+    color: gray;
+}

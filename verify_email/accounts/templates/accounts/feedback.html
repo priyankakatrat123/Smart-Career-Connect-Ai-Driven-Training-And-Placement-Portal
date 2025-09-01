@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Interview Feedback</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/interview.css' %}">
+</head>
+<style>
+    .feedback-container {
+        width: 700px;
+        height: 400px;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        background-color: #f9f9f9;
+        text-align: center;
+    }
+    /* Style for the heading inside the feedback container */
+    h2 {
+        font-size: 30px;
+        margin-bottom: 16px;
+        text-align:center;
+    }
+    /* Paragraph styling */
+    .feedback-container p {
+        font-size: 24px;
+        margin: 10px 0;
+    }
+    /* Back to Interview button */
+    .feedback-container a {
+        display: inline-block;
+        margin-top: 140px;
+        padding: 10px 20px;
+        background-color: #706f6f;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+    /* Hover effect */
+    .feedback-container a:hover {
+        background-color: #a1e993;
+    }
+</style>
+
+<body>
+    <div class="head">
+        <img src="{% static 'accounts/css/ksenlogo.jpg' %}" alt="Keyplacement Logo" style="height: 80px; width: 80px;">
+        <h1 class="headtext">KEYPLACEMENT</h1>
+        <img src="{% static 'accounts/css/naac.jpg' %}" alt="" style="height: 80px; width: 80px;">
+    </div>
+    <h2>Interview Feedback</h2>
+    <div class="feedback-container">
+        <p><strong>Confidence:</strong> {{ confidence }}{% if confidence != "N/A" %}%{% endif %}</p>
+        <p><strong>Tone:</strong> {{ tone }}{% if tone != "Neutral" %}{% endif %}</p>
+        <p><strong>Posture Score:</strong> {{ posture_feedback }}</p>
+    <p><strong>Eye Contact Score:</strong> {{ eye_contact_feedback }}</p>
+        <a href="{% url 'hrmock' %}">Back to Interview</a>
+        <a href="{% url 'student_dashboard' %}">Back to Dashboard</a>
+    </div>
+</body>
+</html>

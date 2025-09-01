@@ -1,0 +1,36 @@
+.feedback-container {
+    width: 700px;
+    height: 400px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: #f9f9f9;
+    text-align: center;
+}
+/* Style for the heading inside the feedback container */
+h2 {
+    font-size: 30px;
+    margin-bottom: 16px;
+    text-align:center;
+}
+/* Paragraph styling */
+.feedback-container p {
+    font-size: 24px;
+    margin: 10px 0;
+}
+/* Back to Interview button */
+.feedback-container a {
+    display: inline-block;
+    margin-top: 140px;
+    padding: 10px 20px;
+    background-color: #706f6f;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+/* Hover effect */
+.feedback-container a:hover {
+    background-color: #a1e993;
+}

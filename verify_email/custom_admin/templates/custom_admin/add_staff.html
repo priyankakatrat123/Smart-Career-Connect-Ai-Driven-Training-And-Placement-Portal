@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Staff</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #dfdfdf;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            width: 440px;
+            padding: 30px;
+            
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0px 5px 10px 1px rgba(0,0,0, 0.05);
+            outline: none;
+            transition: .3s;
+        }
+        button {
+            margin-top: 20px;
+            padding: 15px;
+            background: #706f6f;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        button:hover {
+            background: #a1e993;
+            transform: scale(1.05, 1);
+        }
+        .message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Staff</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <label for="id_email">Email:</label>
+        {{ form.email }}
+        
+        <label for="id_password">Password:</label>
+        {{ form.password }}
+        
+        <label for="id_role">Role:</label>
+        <select name="role" id="id_role">
+            <option value="tpo">TPO</option>
+            <option value="hod">HOD</option>
+            <option value="coordinator">Coordinator</option>
+            <option value="principal">Principal</option>
+        </select>
+
+        <label for="id_department" id="department_label">Department (For HOD/Coordinator Only):</label>
+        <select name="department" id="id_department">
+            <option value="computer">Computer</option>
+            <option value="entc">E&TC</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="aids">AIDS</option>
+        </select>
+
+        <button type="submit">Add Staff</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var roleField = document.querySelector("#id_role");
+        var departmentField = document.querySelector("#id_department");
+        var departmentLabel = document.querySelector("#department_label");
+
+        function toggleDepartmentField() {
+            if (roleField.value === "hod" || roleField.value === "coordinator") {
+                departmentField.style.display = "block";
+                departmentLabel.style.display = "block";
+            } else {
+                departmentField.style.display = "none";
+                departmentLabel.style.display = "none";
+            }
+        }
+
+        roleField.addEventListener("change", toggleDepartmentField);
+        toggleDepartmentField(); // Initial call to set correct visibility
+    });
+</script>
+
+</body>
+</html>

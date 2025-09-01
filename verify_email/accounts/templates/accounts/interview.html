@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>HR Mock Interview</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/interview.css' %}">
+    <style>
+        body{
+            font-family: sans-serif;
+            font-size: 20px;
+        }
+        
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+        
+        }
+        
+        .headtext {
+            font-size: 30px;
+            margin-left: 15px;
+            font-weight: bold;
+            color: #ccc;
+        }
+            
+        
+        .head img {
+            border-radius: 50%;
+            align-self: auto;
+        }
+        
+        h1{
+            text-align: center;
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 70px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 1000px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .instructions h2 {
+            color: #333;
+        }
+        .instructions ul {
+            text-align: left;
+            list-style-type: disc;
+            padding: 10px;
+        }
+        .instructions button {
+            padding: 10px 15px;
+            background-color: #706f6f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .instructions button:hover {
+            background-color: #0056b3;
+        }
+        
+        .container {
+            display: flex;
+            align-items: center; /* Align items in the center */
+            gap: 20px; /* Add space between elements */
+            justify-content: center;
+        }
+        #question {
+            font-size: 25px;
+            font-weight: bold;
+            max-width: 700px;
+        }
+        video {
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        
+        /* Camera (video) styling */
+        #video {
+            width: 500px;
+            height: 400px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Right side content styling */
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .question-section, .button-section, .answer-section, .feedback-section {
+            margin-bottom: 20px;
+        }
+        
+        .question-section h2 {
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        #startListening, #stopListening, #stopInterviewBtn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #706f6f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        #startListening:hover, #stopListening:hover, #stopInterviewBtn:hover {
+            background-color: #a1e993;
+        }
+        
+        .answer-section {
+            width: 700px;
+            height: 220px;
+        }
+        
+        .answer-section p, .feedback-section p {
+            font-size: 1rem;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .feedback-section {
+            border-top: 2px dashed #ccc;
+            padding-top: 15px;
+        }
+        
+        #stopInterviewBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="head">
+        <img src="{% static 'accounts/css/ksenlogo.jpg' %}" alt="Keyplacement Logo" style="height: 80px; width: 80px;">
+        <h1 class="headtext">KEYPLACEMENT</h1>
+        <img src="{% static 'accounts/css/naac.jpg' %}" alt="" style="height: 80px; width: 80px;">
+    </div>
+
+    <h1>Mock Interview</h1>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left: Camera -->
+        <video id="video" autoplay></video>
+
+        <!-- Right: Question, Button, Answer, Feedback -->
+        <div class="content-section">
+            <!-- Question Section -->
+            <div class="question-section">
+                <h2 id="question">🗣️ Tell me about yourself</h2>
+            </div>
+
+            <!-- Button Section -->
+            <div class="button-section">
+                <button id="startListening">Start Speaking</button>
+                <button id="stopListening" style="display: none; margin-left: 10px;">Stop Speaking</button>
+            </div>
+
+            <!-- Answer Section -->
+            <div class="answer-section">
+                <p id="transcript">🎤 Your answer will appear here...</p>
+            </div>
+            
+            <!-- Stop Interview Button -->
+            <button id="stopInterviewBtn" onclick="stopInterview()">Stop Interview</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+    <script>
+        let finalTranscript = "";
+    
+        async function loadCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById("video").srcObject = stream;
+                document.getElementById("video").muted = true;
+            } catch (error) {
+                alert("Camera and microphone access is required.");
+            }
+        }
+    
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = 'en-US';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+    
+        recognition.onresult = (event) => {
+            let interimTranscript = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript;
+                } else {
+                    interimTranscript += event.results[i][0].transcript;
+                }
+            }
+            document.getElementById("transcript").innerText = `🎤 You said: ${finalTranscript + interimTranscript}`;
+        };
+    
+        recognition.onerror = (event) => {
+            document.getElementById("transcript").innerText = `❗ Speech recognition error: ${event.error}`;
+        };
+    
+        document.getElementById("startListening").onclick = () => {
+            finalTranscript = "";
+            recognition.start();
+            document.getElementById("transcript").innerText = "🎙️ Listening...";
+            toggleListeningButtons(true);
+        };
+    
+        document.getElementById("stopListening").onclick = async () => {
+            recognition.stop();
+            toggleListeningButtons(false);
+    
+            await analyzeAnswer(finalTranscript);
+            await fetchNextQuestion(finalTranscript);
+        };
+    
+        function toggleListeningButtons(isListening) {
+            document.getElementById("startListening").style.display = isListening ? "none" : "inline-block";
+            document.getElementById("stopListening").style.display = isListening ? "inline-block" : "none";
+        }
+    
+        async function analyzeAnswer(answer) {
+            try {
+                const response = await fetch("/accounts/analyze_text/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: answer })
+                });
+                const data = await response.json();
+                console.log("Confidence:", data.confidence, "Tone:", data.tone);
+            } catch (error) {
+                console.error("Error analyzing answer:", error);
+            }
+        }
+    
+        async function fetchNextQuestion(previousAnswer) {
+            try {
+                const response = await fetch("/accounts/get_next_question/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ previous_answer: previousAnswer })
+                });
+                const data = await response.json();
+                if (data.question) {
+                    document.getElementById("question").innerText = `🗣️ ${data.question}`;
+                } else {
+                    console.error("No next question found.");
+                }
+            } catch (error) {
+                console.error("Error fetching next question:", error);
+            }
+        }
+    
+        async function stopInterview() {
+            try {
+                const response = await fetch("/accounts/stop_interview/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ final_answer: finalTranscript })
+                });
+                const data = await response.json();
+                if (data.redirect_url) {
+                    window.location.href = data.redirect_url;
+                }
+            } catch (error) {
+                console.error("Error stopping interview:", error);
+            }
+        }
+    
+        window.onload = loadCamera;
+        async function startPoseDetection() {
+            const video = document.getElementById('video');
+            const detector = await poseDetection.createDetector(poseDetection.SupportedModels.MoveNet);
+        
+            navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+              video.srcObject = stream;
+        
+              async function detectPose() {
+                const poses = await detector.estimatePoses(video);
+                if (poses.length > 0) {
+                  const postureScore = calculatePostureScore(poses[0]);
+                  sendPostureScore(postureScore);
+                }
+                requestAnimationFrame(detectPose);
+              }
+        
+              detectPose();
+            });
+          }
+        
+          function calculatePostureScore(pose) {
+            // Basic example: Check shoulder alignment
+            const leftShoulder = pose.keypoints.find(p => p.name === 'left_shoulder');
+            const rightShoulder = pose.keypoints.find(p => p.name === 'right_shoulder');
+        
+            if (leftShoulder && rightShoulder) {
+              const shoulderDiff = Math.abs(leftShoulder.y - rightShoulder.y);
+              return shoulderDiff < 20 ? 10 : 5;  // Perfect alignment: 10, Otherwise: 5
+            }
+            return 0;
+          }
+        
+          function sendPostureScore(score) {
+            fetch('accounts/save_posture_score/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                body: JSON.stringify({
+                    posture_score: score,
+                    eye_contact_score: calculateEyeContactScore() // If you are calculating eye contact
+                }),
+            });
+        }
+        
+          startPoseDetection();
+    </script>
+</body>
+</html>

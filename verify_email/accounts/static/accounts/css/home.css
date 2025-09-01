@@ -1,0 +1,127 @@
+/* Sidebar */
+.sidenav {
+    position: absolute;
+    top: 120px;  /* Start below the header */
+    left: 0;
+    width: 0;  /* Closed by default */
+    min-height: 100%;  /* Adjust height based on content */
+    max-height: auto;  /* No fixed height */
+    background-color: #2b3e50;
+    overflow-x: hidden;
+    overflow-y: auto;  /* Scroll only if content is larger */
+    transition: width 0.3s;
+    padding-top: 20px;
+}
+
+.sidenav a {
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 20px;
+    color: #ccc;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidenav a:hover {
+    color: #fff;
+    background-color: #575757;
+}
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Header */
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #333;
+    color: white;
+}
+
+.sephead {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2b3e50;
+    color: #fff;
+    padding: 25px;
+    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.5);
+    height:8px
+}
+
+/* Sidebar Toggle Button */
+.openBtn {
+    background-color: transparent;  /* Remove background */
+    border: none;  /* Remove border */
+    font-size: 30px;
+    cursor: pointer;
+    padding: 5px 10px;
+    color: white;  /* Ensure icon is visible */
+}
+
+.openBtn:hover {
+    color: #f1f1f1;
+}
+/* Buttons */
+.regbtn {
+    color: white;
+    text-decoration: none;
+    background-color: cadetblue;
+    border-color: #575757;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 2px;
+    margin: 2px;
+}
+
+.regbtn:hover {
+    background-color: #575757;
+}
+
+/* Hero Section */
+.herosec img {
+    display: block;
+    margin: 20px auto;
+    width: 82%;
+    height: 80%;
+    transition: transform 0.3s ease;
+    background-color: black;
+}
+
+/* Footer */
+footer {
+    background-color: #2b3e50;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.logo-info-container {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid #000;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.logo {
+    width: 80px;
+    height: auto;
+    margin-right: 20px;
+}
+
+.info {
+    flex-grow: 1;
+    padding: 10px;
+}
